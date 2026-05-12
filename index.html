@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>QR Codes 123</title>
+<link 
+href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" 
+rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif}
+body{
+background:linear-gradient(120deg,#0f172a,#020617);
+color:white;
+overflow-x:hidden;
+}
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:20px 60px;
+display:flex;
+justify-content:space-between;
+backdrop-filter:blur(10px);
+z-index:1000;
+}
+nav h1{font-weight:800;font-size:22px;letter-spacing:1px}
+nav button{
+background:#3b82f6;border:none;padding:12px 22px;
+border-radius:8px;color:white;font-weight:600;cursor:pointer;
+transition:.3s}
+nav button:hover{transform:translateY(-2px)}
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+flex-direction:column;
+padding:0 20px;
+}
+.hero h2{
+font-size:64px;
+font-weight:800;
+background:linear-gradient(90deg,#60a5fa,#a78bfa);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:float 6s ease-in-out infinite;
+}
+.hero p{
+margin-top:20px;
+font-size:20px;
+max-width:700px;
+opacity:.8;
+}
+.cta{
+margin-top:40px;
+padding:18px 40px;
+background:linear-gradient(90deg,#3b82f6,#8b5cf6);
+border-radius:12px;
+font-size:20px;
+cursor:pointer;
+transition:.4s;
+}
+.cta:hover{transform:scale(1.05)}
+.cards{
+display:flex;
+justify-content:center;
+gap:40px;
+padding:120px 40px;
+flex-wrap:wrap;
+}
+.card{
+width:300px;
+padding:30px;
+border-radius:20px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+transition:.4s;
+}
+.card:hover{
+transform:translateY(-10px);
+background:rgba(255,255,255,.08);
+}
+.section{
+text-align:center;
+padding:120px 20px;
+}
+footer{
+text-align:center;
+padding:60px;
+opacity:.5;
+}
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-20px)}
+100%{transform:translateY(0)}
+}
+.reveal{
+opacity:0;
+transform:translateY(60px);
+transition:1s;
+}
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<h1>QR Codes 123</h1>
+<button onclick="scrollToSection()">Get Started</button>
+</nav>
+
+<section class="hero">
+<h2>Create Powerful QR Codes</h2>
+<p>Instant. Beautiful. Trackable. Generate QR codes your customers actually 
+want to scan.</p>
+<div class="cta" onclick="scrollToSection()">Start Creating Now</div>
+</section>
+
+<section class="cards reveal">
+<div class="card">
+<h3>Instant Generation</h3>
+<p>Create QR codes in seconds with premium styling and lightning 
+performance.</p>
+</div>
+<div class="card">
+<h3>Track Scans</h3>
+<p>Know when, where, and how many times your codes are scanned.</p>
+</div>
+<div class="card">
+<h3>Custom Designs</h3>
+<p>Make your QR codes match your brand perfectly.</p>
+</div>
+</section>
+
+<section class="section reveal" id="start">
+<h2 style="font-size:48px;margin-bottom:20px">Ready to Start?</h2>
+<p style="opacity:.8;margin-bottom:40px">Experience the next level QR 
+platform.</p>
+<div class="cta">Generate My QR Code</div>
+</section>
+
+<footer>
+© 2026 QR Codes 123. All rights reserved.
+</footer>
+
+<script>
+function scrollToSection(){
+document.getElementById('start').scrollIntoView({behavior:'smooth'});
+}
+
+function reveal(){
+var reveals=document.querySelectorAll('.reveal');
+for(var i=0;i<reveals.length;i++){
+var windowHeight=window.innerHeight;
+var elementTop=reveals[i].getBoundingClientRect().top;
+var elementVisible=150;
+if(elementTop<windowHeight-elementVisible){
+reveals[i].classList.add('active');
+}}
+}
+window.addEventListener('scroll',reveal);
+</script>
+
+</body>
+</html>
